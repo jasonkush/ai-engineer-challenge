@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+workspace/
+*.sqlite
+*.sqlite-journal
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+# Benchmark: keep the committed baseline + latest report; ignore per-run detail.
+benchmarks/results/run-*.json
+
+# Secrets — never commit. Keep the committed template .env.example.
+.env
+.env.*
+!.env.example

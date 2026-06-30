@@ -1,0 +1,37 @@
+# Sample LiteLLM gateway config for swappable models.
+#
+# The harness speaks the Anthropic Messages API and points at this gateway via
+# ANTHROPIC_BASE_URL. For Anthropic targets the request passes through with full
+# thinking/effort/structured-output fidelity; for other providers LiteLLM
+# translates the Messages request and drops params the provider doesn't support
+# (drop_params below). Model choice = the HARNESS_MODEL alias the harness sends,
+# which must match a `model_name` here.
+#
+# Run:
+#   pip install 'litellm[proxy]'
+#   litellm --config docs/litellm.config.yaml          # serves on :4000
+# Then point the harness at it:
+#   ANTHROPIC_BASE_URL=http://localhost:4000 HARNESS_LLM_API_KEY=sk-anything \
+#   HARNESS_MODEL=sonnet uv run harness run --reset
+
+litellm_settings:
+  drop_params: true        # silently drop thinking/effort for providers that lack them
+
+model_list:
+  # Default expert/auditor model — keep a json-schema-capable model here, since
+  # the harness's typed-artifact `parse()` layer depends on structured outputs.
+  - model_name: sonnet
+    litellm_params:
+      model: anthropic/claude-sonnet-4-6
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  # Example alternates — swap by setting HARNESS_MODEL to one of these aliases.
+  - model_name: flagship
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+
+  - model_name: cheap
+    litellm_params:
+      model: gemini/gemini-1.5-flash
+      api_key: os.environ/GEMINI_API_KEY

@@ -1,0 +1,33 @@
+[project]
+name = "arkham-harness"
+version = "0.1.0"
+description = "A resilient multi-agent research/build harness: Planning -> PRD -> Spec -> Implementation, with an auditor, re-run loop, and crash-resume."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.69",
+    "pydantic>=2.0",
+    "rich>=13.0",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+docker = ["docker>=7.0"]
+
+[project.scripts]
+harness = "harness.__main__:main"
+
+# Dev tooling lives in a PEP 735 dependency group, installed by `uv sync` by
+# default (and excluded from published wheels).
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["harness*"]

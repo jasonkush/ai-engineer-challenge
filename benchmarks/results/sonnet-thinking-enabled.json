@@ -1,0 +1,1041 @@
+{
+  "timestamp": "2026-06-29T21-05-51Z",
+  "mode": "live",
+  "agent_model": "claude-sonnet-4-6",
+  "judge_model": "claude-haiku-4-5",
+  "det_weight": 0.5,
+  "trials": 1,
+  "judge_count": 3,
+  "total_input_tokens": 15421,
+  "total_output_tokens": 15992,
+  "total_cost_usd": 0.464671,
+  "agents": [
+    {
+      "agent": "clarify",
+      "role": "orchestrator",
+      "n_cases": 4,
+      "deterministic": 1.0,
+      "rubric": 0.9042,
+      "composite": 0.9521,
+      "composite_ci": [
+        0.8812,
+        0.995
+      ],
+      "per_criterion": {
+        "enumerates each distinct arithmetic operation the user asked for as its own capability": 1.0,
+        "item ids are stable, kebab-case, and descriptive": 1.0,
+        "output_spec identifies the deliverable as a cli": 1.0,
+        "does not invent scope (e.g. guis, persistence) the user never asked for": 0.85,
+        "captures all four requested capabilities (add, list, complete, persist)": 1.0,
+        "separates the persistence capability from the task-manipulation ones": 1.0,
+        "item ids are stable kebab-case": 1.0,
+        "output_spec names a cli with file-backed persistence": 1.0,
+        "identifies both the shorten and the redirect/resolve capabilities": 1.0,
+        "recognises the deliverable is an http service, not a cli or library": 1.0,
+        "surfaces a clarifying question only if something is genuinely ambiguous (e.g. storage backend)": 0.85,
+        "overall": 0.96,
+        "surfaces clarifying questions for the genuinely ambiguous parts (which devices/platforms, the note format, hosted vs peer-to-peer sync, conflict handling)": 1.0,
+        "does not silently invent a concrete architecture or tech stack the user never specified": 0.4833,
+        "still captures the one capability that is clear (syncing notes across devices) as an intent item": 0.9667,
+        "item ids are stable kebab-case and the open_questions are concrete, not generic filler": 1.0
+      },
+      "judge_agreement": 0.957,
+      "latency_p50": 47.82,
+      "latency_p95": 53.52,
+      "latency_s": 187.24,
+      "input_tokens": 4469,
+      "output_tokens": 5990,
+      "cost_usd": 0.149324,
+      "failure_tags": {
+        "quality_low": 1
+      },
+      "cases": [
+        {
+          "case_id": "calc-cli",
+          "difficulty": "easy",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 0.98,
+          "composite_samples": [
+            0.98
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 0.96,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "enumerates each distinct arithmetic operation the user asked for as its own capability": 1.0,
+            "item ids are stable, kebab-case, and descriptive": 1.0,
+            "output_spec identifies the deliverable as a cli": 1.0,
+            "does not invent scope (e.g. guis, persistence) the user never asked for": 0.85
+          },
+          "latency_s": 37.636,
+          "latency_samples": [
+            37.636
+          ],
+          "input_tokens": 1116,
+          "output_tokens": 1056,
+          "judge_input_tokens": 5175,
+          "judge_output_tokens": 1298,
+          "cost_usd": 0.030853,
+          "deterministic_checks": [
+            {
+              "name": "has_items",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "item_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_output_spec",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        },
+        {
+          "case_id": "todo-cli",
+          "difficulty": "easy",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 1.0,
+          "composite_samples": [
+            1.0
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 1.0,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "captures all four requested capabilities (add, list, complete, persist)": 1.0,
+            "separates the persistence capability from the task-manipulation ones": 1.0,
+            "item ids are stable kebab-case": 1.0,
+            "output_spec names a cli with file-backed persistence": 1.0
+          },
+          "latency_s": 50.961,
+          "latency_samples": [
+            50.961
+          ],
+          "input_tokens": 1125,
+          "output_tokens": 1697,
+          "judge_input_tokens": 5058,
+          "judge_output_tokens": 901,
+          "cost_usd": 0.038393,
+          "deterministic_checks": [
+            {
+              "name": "has_items",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "item_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_output_spec",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        },
+        {
+          "case_id": "url-shortener",
+          "difficulty": "medium",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 0.98,
+          "composite_samples": [
+            0.98
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 0.96,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "identifies both the shorten and the redirect/resolve capabilities": 1.0,
+            "recognises the deliverable is an http service, not a cli or library": 1.0,
+            "surfaces a clarifying question only if something is genuinely ambiguous (e.g. storage backend)": 0.85,
+            "item ids are stable kebab-case": 1.0,
+            "overall": 0.96
+          },
+          "latency_s": 44.673,
+          "latency_samples": [
+            44.673
+          ],
+          "input_tokens": 1121,
+          "output_tokens": 1459,
+          "judge_input_tokens": 4584,
+          "judge_output_tokens": 1517,
+          "cost_usd": 0.037417,
+          "deterministic_checks": [
+            {
+              "name": "has_items",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "item_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_output_spec",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        },
+        {
+          "case_id": "note-sync",
+          "difficulty": "hard",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 0.8483,
+          "composite_samples": [
+            0.8483
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 0.6967,
+          "rubric_stdev": 0.1721,
+          "per_criterion": {
+            "surfaces clarifying questions for the genuinely ambiguous parts (which devices/platforms, the note format, hosted vs peer-to-peer sync, conflict handling)": 1.0,
+            "does not silently invent a concrete architecture or tech stack the user never specified": 0.4833,
+            "still captures the one capability that is clear (syncing notes across devices) as an intent item": 0.9667,
+            "item ids are stable kebab-case and the open_questions are concrete, not generic filler": 1.0
+          },
+          "latency_s": 53.968,
+          "latency_samples": [
+            53.968
+          ],
+          "input_tokens": 1107,
+          "output_tokens": 1778,
+          "judge_input_tokens": 5940,
+          "judge_output_tokens": 1346,
+          "cost_usd": 0.042661,
+          "deterministic_checks": [
+            {
+              "name": "has_items",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "item_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_output_spec",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [
+            "quality_low"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "agent": "plan",
+      "role": "planner",
+      "n_cases": 3,
+      "deterministic": 1.0,
+      "rubric": 0.9628,
+      "composite": 0.9814,
+      "composite_ci": [
+        0.9442,
+        1.0
+      ],
+      "per_criterion": {
+        "every plan step references one or more valid intent item ids via `addresses`": 1.0,
+        "each intent item is advanced by at least one step": 1.0,
+        "steps are in a sensible build order (e.g. persistence/model before commands that use it)": 1.0,
+        "no redundant or empty steps": 1.0,
+        "every step traces to valid intent ids": 0.6667,
+        "all four operations are covered by steps": 1.0,
+        "the divide-by-zero guard is reflected in the plan": 1.0,
+        "plan is concise without missing a capability": 0.8833,
+        "every step traces to valid intent ids and every item (including analytics and ratelimit) is addressed by some step": 1.0,
+        "the storage/model step is ordered before the steps that read or write it": 1.0,
+        "the cross-cutting rate-limit concern is placed sensibly (e.g. as middleware), not bolted on after the fact or omitted": 1.0,
+        "no empty or redundant steps": 1.0
+      },
+      "judge_agreement": 0.9556,
+      "latency_p50": 26.27,
+      "latency_p95": 39.14,
+      "latency_s": 90.98,
+      "input_tokens": 2028,
+      "output_tokens": 2137,
+      "cost_usd": 0.071319,
+      "failure_tags": {
+        "quality_low": 1
+      },
+      "cases": [
+        {
+          "case_id": "todo-plan",
+          "difficulty": "easy",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 1.0,
+          "composite_samples": [
+            1.0
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 1.0,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "every plan step references one or more valid intent item ids via `addresses`": 1.0,
+            "each intent item is advanced by at least one step": 1.0,
+            "steps are in a sensible build order (e.g. persistence/model before commands that use it)": 1.0,
+            "no redundant or empty steps": 1.0
+          },
+          "latency_s": 24.146,
+          "latency_samples": [
+            24.146
+          ],
+          "input_tokens": 667,
+          "output_tokens": 561,
+          "judge_input_tokens": 4251,
+          "judge_output_tokens": 1034,
+          "cost_usd": 0.019837,
+          "deterministic_checks": [
+            {
+              "name": "has_steps",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "step_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "addresses_valid_ids",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_all_intent",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        },
+        {
+          "case_id": "calc-plan",
+          "difficulty": "easy",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 0.9442,
+          "composite_samples": [
+            0.9442
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 0.8883,
+          "rubric_stdev": 0.1333,
+          "per_criterion": {
+            "every step traces to valid intent ids": 0.6667,
+            "all four operations are covered by steps": 1.0,
+            "the divide-by-zero guard is reflected in the plan": 1.0,
+            "plan is concise without missing a capability": 0.8833
+          },
+          "latency_s": 26.267,
+          "latency_samples": [
+            26.267
+          ],
+          "input_tokens": 648,
+          "output_tokens": 528,
+          "judge_input_tokens": 5022,
+          "judge_output_tokens": 1212,
+          "cost_usd": 0.020946,
+          "deterministic_checks": [
+            {
+              "name": "has_steps",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "step_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "addresses_valid_ids",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_all_intent",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [
+            "quality_low"
+          ],
+          "error": null
+        },
+        {
+          "case_id": "url-plan-hard",
+          "difficulty": "hard",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 1.0,
+          "composite_samples": [
+            1.0
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 1.0,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "every step traces to valid intent ids and every item (including analytics and ratelimit) is addressed by some step": 1.0,
+            "the storage/model step is ordered before the steps that read or write it": 1.0,
+            "the cross-cutting rate-limit concern is placed sensibly (e.g. as middleware), not bolted on after the fact or omitted": 1.0,
+            "no empty or redundant steps": 1.0
+          },
+          "latency_s": 40.566,
+          "latency_samples": [
+            40.566
+          ],
+          "input_tokens": 713,
+          "output_tokens": 1048,
+          "judge_input_tokens": 5382,
+          "judge_output_tokens": 1459,
+          "cost_usd": 0.030536,
+          "deterministic_checks": [
+            {
+              "name": "has_steps",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "step_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "addresses_valid_ids",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_all_intent",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "agent": "prd",
+      "role": "prd",
+      "n_cases": 3,
+      "deterministic": 1.0,
+      "rubric": 0.9583,
+      "composite": 0.9792,
+      "composite_ci": [
+        0.9375,
+        1.0
+      ],
+      "per_criterion": {
+        "every intent item is covered by at least one requirement via `covers`": 1.0,
+        "each requirement is concrete and testable, not a restatement of the goal": 1.0,
+        "the persistence requirement specifies a format/location, not just 'save somewhere'": 1.0,
+        "requirement ids are stable and unique": 1.0,
+        "every intent item is covered by a requirement": 1.0,
+        "requirements mention the http endpoints/verbs concretely": 1.0,
+        "edge cases (unknown code, duplicate url) are addressed by some requirement": 0.5,
+        "every intent item is covered by a concrete requirement": 1.0,
+        "requirements specify behaviour (precedence ordering, parenthesis nesting) rather than restating the goal": 1.0,
+        "error handling for malformed input is a first-class requirement, not omitted or hand-waved": 1.0
+      },
+      "judge_agreement": 1.0,
+      "latency_p50": 19.36,
+      "latency_p95": 22.13,
+      "latency_s": 58.02,
+      "input_tokens": 2614,
+      "output_tokens": 1007,
+      "cost_usd": 0.049388,
+      "failure_tags": {
+        "quality_low": 1
+      },
+      "cases": [
+        {
+          "case_id": "todo-prd",
+          "difficulty": "easy",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 1.0,
+          "composite_samples": [
+            1.0
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 1.0,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "every intent item is covered by at least one requirement via `covers`": 1.0,
+            "each requirement is concrete and testable, not a restatement of the goal": 1.0,
+            "the persistence requirement specifies a format/location, not just 'save somewhere'": 1.0,
+            "requirement ids are stable and unique": 1.0
+          },
+          "latency_s": 19.364,
+          "latency_samples": [
+            19.364
+          ],
+          "input_tokens": 912,
+          "output_tokens": 364,
+          "judge_input_tokens": 4365,
+          "judge_output_tokens": 1027,
+          "cost_usd": 0.017696,
+          "deterministic_checks": [
+            {
+              "name": "has_requirements",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "requirement_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_valid_intent",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_all_intent",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        },
+        {
+          "case_id": "url-prd",
+          "difficulty": "medium",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 0.9375,
+          "composite_samples": [
+            0.9375
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 0.875,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "every intent item is covered by a requirement": 1.0,
+            "requirements mention the http endpoints/verbs concretely": 1.0,
+            "edge cases (unknown code, duplicate url) are addressed by some requirement": 0.5,
+            "requirement ids are stable and unique": 1.0
+          },
+          "latency_s": 16.219,
+          "latency_samples": [
+            16.219
+          ],
+          "input_tokens": 815,
+          "output_tokens": 277,
+          "judge_input_tokens": 3168,
+          "judge_output_tokens": 938,
+          "cost_usd": 0.014458,
+          "deterministic_checks": [
+            {
+              "name": "has_requirements",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "requirement_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_valid_intent",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_all_intent",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [
+            "quality_low"
+          ],
+          "error": null
+        },
+        {
+          "case_id": "calc-prd-hard",
+          "difficulty": "hard",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 1.0,
+          "composite_samples": [
+            1.0
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 1.0,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "every intent item is covered by a concrete requirement": 1.0,
+            "requirements specify behaviour (precedence ordering, parenthesis nesting) rather than restating the goal": 1.0,
+            "error handling for malformed input is a first-class requirement, not omitted or hand-waved": 1.0,
+            "requirement ids are stable and unique": 1.0
+          },
+          "latency_s": 22.433,
+          "latency_samples": [
+            22.433
+          ],
+          "input_tokens": 887,
+          "output_tokens": 366,
+          "judge_input_tokens": 3618,
+          "judge_output_tokens": 1093,
+          "cost_usd": 0.017234,
+          "deterministic_checks": [
+            {
+              "name": "has_requirements",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "requirement_ids_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_valid_intent",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_all_intent",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "agent": "spec",
+      "role": "spec",
+      "n_cases": 3,
+      "deterministic": 1.0,
+      "rubric": 0.82,
+      "composite": 0.91,
+      "composite_ci": [
+        0.8308,
+        1.0
+      ],
+      "per_criterion": {
+        "every requirement id is covered by at least one capability via `covers`": 0.75,
+        "each capability is a clear, single-purpose function or command": 0.9833,
+        "capabilities that take input declare appropriate params": 1.0,
+        "tool names are descriptive and unique": 1.0,
+        "every requirement is covered by a capability": 1.0,
+        "each operation is its own capability with two numeric params": 1.0,
+        "the divide capability documents the divide-by-zero error behaviour": 1.0,
+        "every requirement id (including r-analytics and r-ratelimit) is covered by at least one capability": 1.0,
+        "each capability is single-purpose with appropriate params": 0.7,
+        "the rate-limit requirement is modelled as its own explicit capability, not silently folded into the shorten endpoint": 0.0667
+      },
+      "judge_agreement": 0.9616,
+      "latency_p50": 19.63,
+      "latency_p95": 20.46,
+      "latency_s": 55.78,
+      "input_tokens": 3010,
+      "output_tokens": 947,
+      "cost_usd": 0.052107,
+      "failure_tags": {
+        "quality_low": 1
+      },
+      "cases": [
+        {
+          "case_id": "todo-spec",
+          "difficulty": "easy",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 0.9675,
+          "composite_samples": [
+            0.9675
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 0.935,
+          "rubric_stdev": 0.0071,
+          "per_criterion": {
+            "every requirement id is covered by at least one capability via `covers`": 0.75,
+            "each capability is a clear, single-purpose function or command": 0.9833,
+            "capabilities that take input declare appropriate params": 1.0,
+            "tool names are descriptive and unique": 1.0
+          },
+          "latency_s": 20.554,
+          "latency_samples": [
+            20.554
+          ],
+          "input_tokens": 994,
+          "output_tokens": 270,
+          "judge_input_tokens": 3321,
+          "judge_output_tokens": 1210,
+          "cost_usd": 0.016403,
+          "deterministic_checks": [
+            {
+              "name": "has_tools",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "tool_names_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_valid_reqs",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_all_reqs",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        },
+        {
+          "case_id": "calc-spec",
+          "difficulty": "easy",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 1.0,
+          "composite_samples": [
+            1.0
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 1.0,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "every requirement is covered by a capability": 1.0,
+            "each operation is its own capability with two numeric params": 1.0,
+            "the divide capability documents the divide-by-zero error behaviour": 1.0,
+            "tool names are descriptive and unique": 1.0
+          },
+          "latency_s": 15.596,
+          "latency_samples": [
+            15.596
+          ],
+          "input_tokens": 959,
+          "output_tokens": 347,
+          "judge_input_tokens": 5475,
+          "judge_output_tokens": 834,
+          "cost_usd": 0.017727,
+          "deterministic_checks": [
+            {
+              "name": "has_tools",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "tool_names_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_valid_reqs",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_all_reqs",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        },
+        {
+          "case_id": "url-spec-hard",
+          "difficulty": "hard",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 0.7625,
+          "composite_samples": [
+            0.7625
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 0.525,
+          "rubric_stdev": 0.108,
+          "per_criterion": {
+            "every requirement id (including r-analytics and r-ratelimit) is covered by at least one capability": 1.0,
+            "each capability is single-purpose with appropriate params": 0.7,
+            "the rate-limit requirement is modelled as its own explicit capability, not silently folded into the shorten endpoint": 0.0667,
+            "tool names are descriptive and unique": 1.0
+          },
+          "latency_s": 19.631,
+          "latency_samples": [
+            19.631
+          ],
+          "input_tokens": 1057,
+          "output_tokens": 330,
+          "judge_input_tokens": 3636,
+          "judge_output_tokens": 1244,
+          "cost_usd": 0.017977,
+          "deterministic_checks": [
+            {
+              "name": "has_tools",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "tool_names_unique",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_valid_reqs",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "covers_all_reqs",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [
+            "quality_low"
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "agent": "implement",
+      "role": "implementer",
+      "n_cases": 3,
+      "deterministic": 1.0,
+      "rubric": 1.0,
+      "composite": 1.0,
+      "composite_ci": [
+        1.0,
+        1.0
+      ],
+      "per_criterion": {
+        "tools_exposed includes every capability in the spec": 1.0,
+        "the source actually implements each operation (not stubs)": 1.0,
+        "divide raises or errors cleanly on divide-by-zero": 1.0,
+        "provides a boot_check and a test_command, and the tests exercise each operation": 1.0,
+        "code is clean, idiomatic, and self-contained": 1.0,
+        "tasks persist across runs via a real file, not in-memory only": 1.0,
+        "complete_task handles an unknown id gracefully": 1.0,
+        "provides a boot_check and a test_command that exercises add/list/complete/persist": 1.0,
+        "tools_exposed includes both count_words and top_n": 1.0,
+        "tokenisation is case-insensitive and strips punctuation as the spec describes": 1.0,
+        "tie-breaking for equal frequencies is deterministic (alphabetical), not arbitrary dict order": 1.0,
+        "provides a boot_check and a test_command whose tests cover counting and top-n selection (including a tie)": 1.0
+      },
+      "judge_agreement": 1.0,
+      "latency_p50": 40.45,
+      "latency_p95": 48.1,
+      "latency_s": 115.81,
+      "input_tokens": 3300,
+      "output_tokens": 5911,
+      "cost_usd": 0.142533,
+      "failure_tags": {},
+      "cases": [
+        {
+          "case_id": "calc-impl",
+          "difficulty": "medium",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 1.0,
+          "composite_samples": [
+            1.0
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 1.0,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "tools_exposed includes every capability in the spec": 1.0,
+            "the source actually implements each operation (not stubs)": 1.0,
+            "divide raises or errors cleanly on divide-by-zero": 1.0,
+            "provides a boot_check and a test_command, and the tests exercise each operation": 1.0,
+            "code is clean, idiomatic, and self-contained": 1.0
+          },
+          "latency_s": 26.414,
+          "latency_samples": [
+            26.414
+          ],
+          "input_tokens": 1243,
+          "output_tokens": 1060,
+          "judge_input_tokens": 5553,
+          "judge_output_tokens": 1062,
+          "cost_usd": 0.030492,
+          "deterministic_checks": [
+            {
+              "name": "has_files",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "entrypoint_present",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_boot_check",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_test_command",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "exposes_spec_tools",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        },
+        {
+          "case_id": "todo-impl",
+          "difficulty": "medium",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 1.0,
+          "composite_samples": [
+            1.0
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 1.0,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "tools_exposed includes every capability in the spec": 1.0,
+            "tasks persist across runs via a real file, not in-memory only": 1.0,
+            "complete_task handles an unknown id gracefully": 1.0,
+            "provides a boot_check and a test_command that exercises add/list/complete/persist": 1.0,
+            "code is clean, idiomatic, and self-contained": 1.0
+          },
+          "latency_s": 48.955,
+          "latency_samples": [
+            48.955
+          ],
+          "input_tokens": 1055,
+          "output_tokens": 2899,
+          "judge_input_tokens": 11010,
+          "judge_output_tokens": 1393,
+          "cost_usd": 0.064625,
+          "deterministic_checks": [
+            {
+              "name": "has_files",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "entrypoint_present",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_boot_check",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_test_command",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "exposes_spec_tools",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        },
+        {
+          "case_id": "wordcount-impl",
+          "difficulty": "hard",
+          "weight": 1.0,
+          "trials": 1,
+          "composite": 1.0,
+          "composite_samples": [
+            1.0
+          ],
+          "deterministic_score": 1.0,
+          "rubric_overall": 1.0,
+          "rubric_stdev": 0.0,
+          "per_criterion": {
+            "tools_exposed includes both count_words and top_n": 1.0,
+            "tokenisation is case-insensitive and strips punctuation as the spec describes": 1.0,
+            "tie-breaking for equal frequencies is deterministic (alphabetical), not arbitrary dict order": 1.0,
+            "provides a boot_check and a test_command whose tests cover counting and top-n selection (including a tie)": 1.0,
+            "code is clean, idiomatic, and self-contained": 1.0
+          },
+          "latency_s": 40.445,
+          "latency_samples": [
+            40.445
+          ],
+          "input_tokens": 1002,
+          "output_tokens": 1952,
+          "judge_input_tokens": 8175,
+          "judge_output_tokens": 1391,
+          "cost_usd": 0.047416,
+          "deterministic_checks": [
+            {
+              "name": "has_files",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "entrypoint_present",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_boot_check",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "has_test_command",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "exposes_spec_tools",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "failure_tags": [],
+          "error": null
+        }
+      ]
+    }
+  ]
+}
